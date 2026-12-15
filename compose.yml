@@ -43,5 +43,16 @@ services:
       database:
         condition: service_healthy
 
+  front:
+    image: node:slim
+    user: 1000:1000
+    working_dir: /app
+    volumes:
+      - ./front:/app
+    ports:
+      - 4200:4200
+    # --host 0.0.0.0 : écouter sur TOUTES les interfaces du conteneur, pas seulement sur son localhost
+    command: npx ng serve --host 0.0.0.0
+
 volumes:
   pgdata:

@@ -1,0 +1,20 @@
+<h1>Races de WoW Forever</h1>
+
+@if (races.isLoading()) {
+  <p>Chargement…</p>
+} @else if (races.error()) {
+  <p class="error">Impossible de charger les races. L'API catalogue (PostgREST) est-elle démarrée ?</p>
+} @else {
+  <div class="factions">
+    @for (group of byFaction(); track group.faction) {
+      <section>
+        <h2>{{ group.faction }}</h2>
+        <ul>
+          @for (race of group.races; track race.id) {
+            <li>{{ race.name }}</li>
+          }
+        </ul>
+      </section>
+    }
+  </div>
+}
