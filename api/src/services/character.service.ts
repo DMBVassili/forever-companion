@@ -77,7 +77,7 @@ export class CharacterService {
     }
 
 
-    private findOwned = async (userId: number, id: unknown) => {
+    findOwned = async (userId: number, id: unknown) => {
         const characterId = Number(id)
         if (!isValidId(characterId)) throw new NotFoundError('Personnage introuvable')
 

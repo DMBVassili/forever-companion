@@ -103,3 +103,4 @@ Content-Type: application/json
 ### 9. A le supprime -> 204
 DELETE {{api}}/characters/{{charId}}
 Authorization: Bearer {{tokenA}}
+
