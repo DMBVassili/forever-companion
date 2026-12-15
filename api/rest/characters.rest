@@ -104,3 +104,102 @@ Content-Type: application/json
 DELETE {{api}}/characters/{{charId}}
 Authorization: Bearer {{tokenA}}
 
+@api = http://localhost:3000
+@rest = http://localhost:3001
+@tokenA = {{loginA.response.body.token}}
+@tokenB = {{loginB.response.body.token}}
+@charId = {{paladin.response.body.id}}
+
+###
+# @name loginA
+POST {{api}}/login
+Content-Type: application/json
+
+{ "email": "a@test.fr", "password": "azerty123" }
+
+###
+# @name loginB
+POST {{api}}/login
+Content-Type: application/json
+
+{ "email": "b@test.fr", "password": "azerty123" }
+
+### Catalogue
+# @name nain
+GET {{rest}}/race?name=eq.Nain
+###
+# @name paladinClass
+GET {{rest}}/wow_class?name=eq.Paladin
+###
+# @name normal
+GET {{rest}}/rule_set?name=eq.Normal
+###
+# @name forge
+GET {{rest}}/profession?name=eq.Forge
+###
+# @name minage
+GET {{rest}}/profession?name=eq.Minage
+###
+# @name alchimie
+GET {{rest}}/profession?name=eq.Alchimie
+###
+# @name cuisine
+GET {{rest}}/profession?name=eq.Cuisine
+
+### Un Nain Paladin pour A
+# @name paladin
+POST {{api}}/characters
+Authorization: Bearer {{tokenA}}
+Content-Type: application/json
+
+{ "name": "Magni", "level": 40,
+  "raceId": {{nain.response.body.$[0].id}},
+  "wowClassId": {{paladinClass.response.body.$[0].id}},
+  "ruleSetId": {{normal.response.body.$[0].id}} }
+
+### 1. Forge -> 201
+PUT {{api}}/characters/{{charId}}/professions/{{forge.response.body.$[0].id}}
+Authorization: Bearer {{tokenA}}
+Content-Type: application/json
+
+{ "skillLevel": 150 }
+
+### 2. Minage -> 201
+PUT {{api}}/characters/{{charId}}/professions/{{minage.response.body.$[0].id}}
+Authorization: Bearer {{tokenA}}
+Content-Type: application/json
+
+{ "skillLevel": 120 }
+
+### 3. Alchimie (3e principal) -> 400
+PUT {{api}}/characters/{{charId}}/professions/{{alchimie.response.body.$[0].id}}
+Authorization: Bearer {{tokenA}}
+Content-Type: application/json
+
+{ "skillLevel": 1 }
+
+### 4. Cuisine (secondaire) -> 201
+PUT {{api}}/characters/{{charId}}/professions/{{cuisine.response.body.$[0].id}}
+Authorization: Bearer {{tokenA}}
+Content-Type: application/json
+
+{ "skillLevel": 75 }
+
+### 5. Forge passe à 200 (2 principaux déjà) -> 200. À envoyer DEUX fois : toujours 200
+PUT {{api}}/characters/{{charId}}/professions/{{forge.response.body.$[0].id}}
+Authorization: Bearer {{tokenA}}
+Content-Type: application/json
+
+{ "skillLevel": 200 }
+
+### 6. Liste -> 3 métiers, Forge à 200
+GET {{api}}/characters/{{charId}}/professions
+Authorization: Bearer {{tokenA}}
+
+### 7. B lit les métiers du personnage de A -> 404
+GET {{api}}/characters/{{charId}}/professions
+Authorization: Bearer {{tokenB}}
+
+### 8. Retirer Minage -> 204, puis le refaire -> 404
+DELETE {{api}}/characters/{{charId}}/professions/{{minage.response.body.$[0].id}}
+Authorization: Bearer {{tokenA}}

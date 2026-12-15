@@ -7,11 +7,11 @@ services:
       - ./api:/app
     ports:
       - 3000:3000
-    env_file: .env           
+    env_file: .env
     command: npm start
     depends_on:
       database:
-        condition: service_healthy 
+        condition: service_healthy
 
   database:
     image: postgres:alpine
@@ -29,7 +29,7 @@ services:
   postgrest:
     image: postgrest/postgrest
     ports:
-      - 3001:3000           # PostgREST écoute sur 3000 DANS son conteneur
+      - 3001:3000 # PostgREST écoute sur 3000 DANS son conteneur
     environment:
       # Connexion à la base (même syntaxe que dans un client SQL)
       PGRST_DB_URI: postgres://${PG_USER}:${PG_PASSWORD}@database:5432/${PG_DATABASE}
@@ -37,6 +37,8 @@ services:
       PGRST_DB_SCHEMAS: api
       # Le rôle endossé pour les requêtes sans authentification
       PGRST_DB_ANON_ROLE: web_anon
+      # Origines autorisées par CORS (même valeur que l'API, lue dans le .env)
+      PGRST_SERVER_CORS_ALLOWED_ORIGINS: ${CORS_ORIGIN}
     depends_on:
       database:
         condition: service_healthy
