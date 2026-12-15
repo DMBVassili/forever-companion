@@ -3,7 +3,7 @@ import { CharacterProfession } from '../entities/CharacterProfession.js'
 import { Profession, ProfessionType } from '../entities/Profession.js'
 import { CharacterService } from './character.service.js'
 import { isValidId } from '../components/character-rules.js'
-import { isValidSkillLevel, canSetProfession, MAX_PRIMARY_PROFESSIONS } from '../components/profession-rules.js'
+import { isValidSkillLevel, canSetProfession, MAX_PRIMARY_PROFESSIONS, MIN_SKILL_LEVEL, MAX_SKILL_LEVEL } from '../components/profession-rules.js'
 import { NotFoundError, ValidationError } from '../middlewares/errors.js'
 
 export class CharacterProfessionService {
@@ -37,7 +37,7 @@ export class CharacterProfessionService {
         // 3. Niveau valide ?
         const { skillLevel } = input
         if (!isValidSkillLevel(skillLevel)) {
-            throw new ValidationError('skillLevel invalide : entier entre 1 et 300.')
+            throw new ValidationError(`skillLevel invalide : entier entre ${MIN_SKILL_LEVEL} et ${MAX_SKILL_LEVEL}.`)
         }
 
         // 4. Règle des 2 métiers principaux
