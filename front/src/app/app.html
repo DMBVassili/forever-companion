@@ -1,1 +1,15 @@
-<router-outlet />
+<nav>
+  <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Accueil</a>
+
+  @if (auth.isLoggedIn()) {
+    <a routerLink="/characters" routerLinkActive="active">Mes personnages</a>
+    <button type="button" (click)="logout()">Déconnexion</button>
+  } @else {
+    <a routerLink="/login" routerLinkActive="active">Connexion</a>
+    <a routerLink="/register" routerLinkActive="active">Inscription</a>
+  }
+</nav>
+
+<main>
+  <router-outlet />
+</main>
