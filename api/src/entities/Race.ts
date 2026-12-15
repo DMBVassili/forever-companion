@@ -11,7 +11,7 @@ export class Race {
     @Column('text', { unique: true })
     name!: string
 
-    @ManyToOne(() => Faction, (faction) => faction.races, { nullable: false })
+    @ManyToOne(() => Faction, (faction) => faction.races, { nullable: false, onDelete: 'RESTRICT' })
     faction!: Faction
 
     @ManyToMany(() => WowClass, (wowClass) => wowClass.races)

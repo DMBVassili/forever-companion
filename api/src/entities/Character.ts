@@ -1,4 +1,4 @@
-import { Entity, PrimaryGeneratedColumn, Column, ManyToOne, OneToMany } from 'typeorm'
+import { Entity, PrimaryGeneratedColumn, Column, ManyToOne, OneToMany, Check } from 'typeorm'
 import { User } from './User.js'
 import { Race } from './Race.js'
 import { WowClass } from './WowClass.js'
@@ -16,6 +16,7 @@ export enum GuildRole {
 
 // Table "game_character" : "character" est un mot-clé SQL
 @Entity('game_character')
+@Check('CHK_level', '"level" BETWEEN 1 AND 60')
 export class Character {
 
     @PrimaryGeneratedColumn()
