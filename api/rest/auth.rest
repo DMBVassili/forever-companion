@@ -1,0 +1,38 @@
+@baseUrl = http://localhost:3000
+
+### 1. Inscription valide -> 201, sans passwordHash
+POST {{baseUrl}}/register
+Content-Type: application/json
+
+{ "email": "thrall@horde.com", "pseudo": "Thrall", "password": "azerty123" }
+
+### 2. Même inscription -> 409
+POST {{baseUrl}}/register
+Content-Type: application/json
+
+{ "email": "thrall@horde.com", "pseudo": "Thrall", "password": "azerty123" }
+
+### 3. Email mal formé -> 400
+POST {{baseUrl}}/register
+Content-Type: application/json
+
+{ "email": "pas-un-email", "pseudo": "Jaina", "password": "azerty123" }
+
+### 4. Connexion OK -> 200 + token
+# @name login
+POST {{baseUrl}}/login
+Content-Type: application/json
+
+{ "email": "thrall@horde.com", "password": "azerty123" }
+
+### 5. Mauvais mot de passe -> 401
+POST {{baseUrl}}/login
+Content-Type: application/json
+
+{ "email": "thrall@horde.com", "password": "mauvais123" }
+
+### 6. Email inconnu -> 401, MÊME réponse que la 5
+POST {{baseUrl}}/login
+Content-Type: application/json
+
+{ "email": "inconnu@horde.com", "password": "azerty123" }

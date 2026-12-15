@@ -1,0 +1,45 @@
+services:
+  api:
+    image: node:slim
+    user: 1000:1000
+    working_dir: /app
+    volumes:
+      - ./api:/app
+    ports:
+      - 3000:3000
+    env_file: .env           
+    command: npm start
+    depends_on:
+      database:
+        condition: service_healthy 
+
+  database:
+    image: postgres:alpine
+    environment:
+      POSTGRES_PASSWORD: ${PG_PASSWORD}
+      POSTGRES_DB: ${PG_DATABASE}
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${PG_USER} -d ${PG_DATABASE}"]
+      interval: 3s
+      timeout: 5s
+      retries: 5
+    volumes:
+      - pgdata:/var/lib/postgresql
+
+  postgrest:
+    image: postgrest/postgrest
+    ports:
+      - 3001:3000           # PostgREST écoute sur 3000 DANS son conteneur
+    environment:
+      # Connexion à la base (même syntaxe que dans un client SQL)
+      PGRST_DB_URI: postgres://${PG_USER}:${PG_PASSWORD}@database:5432/${PG_DATABASE}
+      # Le SEUL schéma exposé
+      PGRST_DB_SCHEMAS: api
+      # Le rôle endossé pour les requêtes sans authentification
+      PGRST_DB_ANON_ROLE: web_anon
+    depends_on:
+      database:
+        condition: service_healthy
+
+volumes:
+  pgdata:

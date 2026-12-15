@@ -1,0 +1,105 @@
+@api = http://localhost:3000
+@rest = http://localhost:3001
+@tokenA = {{loginA.response.body.token}}
+@tokenB = {{loginB.response.body.token}}
+@charId = {{created.response.body.id}}
+
+### Comptes A et B
+POST {{api}}/register
+Content-Type: application/json
+
+{ "email": "a@test.fr", "pseudo": "JoueurA", "password": "azerty123" }
+
+###
+POST {{api}}/register
+Content-Type: application/json
+
+{ "email": "b@test.fr", "pseudo": "JoueurB", "password": "azerty123" }
+
+###
+# @name loginA
+POST {{api}}/login
+Content-Type: application/json
+
+{ "email": "a@test.fr", "password": "azerty123" }
+
+###
+# @name loginB
+POST {{api}}/login
+Content-Type: application/json
+
+{ "email": "b@test.fr", "password": "azerty123" }
+
+### Catalogue (PostgREST)
+# @name nain
+GET {{rest}}/race?name=eq.Nain
+
+###
+# @name humain
+GET {{rest}}/race?name=eq.Humain
+
+###
+# @name chaman
+GET {{rest}}/wow_class?name=eq.Chaman
+
+###
+# @name normal
+GET {{rest}}/rule_set?name=eq.Normal
+
+### 1. Sans token -> 401
+GET {{api}}/characters
+
+### 2. Nain Chaman par A, avec un userId pirate -> 201, userId ignoré
+# @name created
+POST {{api}}/characters
+Authorization: Bearer {{tokenA}}
+Content-Type: application/json
+
+{
+  "name": "brOMDUR", "level": 20, "userId": 999, "user": { "id": 999 },
+  "raceId": {{nain.response.body.$[0].id}},
+  "wowClassId": {{chaman.response.body.$[0].id}},
+  "ruleSetId": {{normal.response.body.$[0].id}}
+}
+
+### 3. Humain Chaman -> 400
+POST {{api}}/characters
+Authorization: Bearer {{tokenA}}
+Content-Type: application/json
+
+{
+  "name": "Interdit", "level": 10,
+  "raceId": {{humain.response.body.$[0].id}},
+  "wowClassId": {{chaman.response.body.$[0].id}},
+  "ruleSetId": {{normal.response.body.$[0].id}}
+}
+
+### 4. A voit son personnage
+GET {{api}}/characters
+Authorization: Bearer {{tokenA}}
+
+### 5. B ne voit rien -> []
+GET {{api}}/characters
+Authorization: Bearer {{tokenB}}
+
+### 6. B modifie le personnage de A -> 404
+PATCH {{api}}/characters/{{charId}}
+Authorization: Bearer {{tokenB}}
+Content-Type: application/json
+
+{ "level": 60 }
+
+### 7. B supprime le personnage de A -> 404
+DELETE {{api}}/characters/{{charId}}
+Authorization: Bearer {{tokenB}}
+
+### 8. A le passe niveau 21 -> 200
+PATCH {{api}}/characters/{{charId}}
+Authorization: Bearer {{tokenA}}
+Content-Type: application/json
+
+{ "level": 21 }
+
+### 9. A le supprime -> 204
+DELETE {{api}}/characters/{{charId}}
+Authorization: Bearer {{tokenA}}
