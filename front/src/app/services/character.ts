@@ -1,0 +1,60 @@
+import { Injectable, inject } from '@angular/core'
+import { HttpClient, httpResource } from '@angular/common/http'
+import { environment } from '../../environments/environment'
+
+
+export interface CharacterFaction {
+    id: number
+    name: string
+}
+
+export interface CharacterRace {
+    id: number
+    name: string
+    faction: CharacterFaction
+}
+
+export interface CharacterClass {
+    id: number
+    name: string
+}
+
+export interface CharacterRuleSet {
+    id: number
+    name: string
+}
+
+export type GuildRole = 'maitre' | 'officier' | 'membre'
+
+export interface Character {
+    id: number
+    name: string
+    level: number
+    role: GuildRole | null
+    race: CharacterRace
+    wowClass: CharacterClass
+    ruleSet: CharacterRuleSet
+}
+
+export interface CreateCharacterPayload {
+    name: string
+    level: number
+    raceId: number
+    wowClassId: number
+    ruleSetId: number
+}
+
+@Injectable({ providedIn: 'root' })
+export class CharacterService {
+
+    private http = inject(HttpClient)
+    private url = `${environment.apiUrl}/characters`
+
+    mine() {
+        return httpResource<Character[]>(() => this.url, { defaultValue: [] })
+    }
+
+    create(payload: CreateCharacterPayload) {
+        return this.http.post<Character>(this.url, payload)
+    }
+}

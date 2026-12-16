@@ -1,0 +1,8 @@
+<article [class]="factionClass()">
+  <header>
+    <h3>{{ character().name }}</h3>
+    <span class="level">Niv. {{ character().level }}</span>
+  </header>
+  <p>{{ character().race.name }} · {{ character().wowClass.name }}</p>
+  <p class="meta">{{ character().race.faction.name }} · {{ character().ruleSet.name }}</p>
+</article>

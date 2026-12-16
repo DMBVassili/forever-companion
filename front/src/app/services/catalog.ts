@@ -1,8 +1,8 @@
-import { Injectable } from '@angular/core'
+import { Injectable, Signal } from '@angular/core'
 import { httpResource } from '@angular/common/http'
 import { environment } from '../../environments/environment'
 
-// Forme EXACTE d'une ligne de la vue api.race (PostgREST renvoie ces colonnes telles quelles)
+
 export interface Race {
     id: number
     name: string
@@ -10,16 +10,47 @@ export interface Race {
     faction: string
 }
 
-// Accès au catalogue public (PostgREST, lecture seule)
+export interface WowClass {
+    id: number
+    name: string
+}
+
+export interface RuleSet {
+    id: number
+    name: string
+}
+
+export interface RaceClass {
+    race_id: number
+    race: string
+    class_id: number
+    class: string
+}
+
 @Injectable({ providedIn: 'root' })
 export class CatalogService {
 
     private readonly url = environment.catalogUrl
 
-    // httpResource : la requête + son état (chargement, erreur, valeur) sous forme de signaux.
-    // À appeler dans un contexte d'injection (initialisation d'un champ de composant).
-    // order=name.asc : tri fait par PostgREST, côté base.
     races() {
         return httpResource<Race[]>(() => `${this.url}/race?order=name.asc`, { defaultValue: [] })
+    }
+
+    classes() {
+        return httpResource<WowClass[]>(() => `${this.url}/wow_class?order=name.asc`, { defaultValue: [] })
+    }
+
+    ruleSets() {
+        return httpResource<RuleSet[]>(() => `${this.url}/rule_set?order=name.asc`, { defaultValue: [] })
+    }
+
+    classesForRace(raceId: Signal<number | null>) {
+        return httpResource<RaceClass[]>(
+            () => {
+                const id = raceId()
+                return id === null ? undefined : `${this.url}/race_class?race_id=eq.${id}&order=class.asc`
+            },
+            { defaultValue: [] },
+        )
     }
 }
