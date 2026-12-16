@@ -1,4 +1,4 @@
-import { Component, inject, signal } from '@angular/core'
+import { Component, computed, inject, signal } from '@angular/core'
 import { toSignal, takeUntilDestroyed } from '@angular/core/rxjs-interop'
 import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms'
 import { CharacterService } from '../../services/character'
@@ -33,13 +33,16 @@ export class Characters {
 
     readonly availableClasses = this.catalog.classesForRace(this.selectedRaceId)
 
+    readonly catalogUnavailable = computed(() =>
+        Boolean(this.races.error() || this.ruleSets.error() || this.availableClasses.error()),
+    )
+
     readonly apiError = signal<string | null>(null)
     readonly submitting = signal(false)
 
     constructor() {
-
         this.form.controls.raceId.valueChanges
-            .pipe(takeUntilDestroyed())  
+            .pipe(takeUntilDestroyed())
             .subscribe((raceId) => {
                 const classControl = this.form.controls.wowClassId
                 classControl.reset(null)
@@ -61,8 +64,8 @@ export class Characters {
 
         this.characterService.create({ name, level, raceId, wowClassId, ruleSetId }).subscribe({
             next: () => {
-                this.characters.reload()   
-                this.form.reset()       
+                this.characters.reload()
+                this.form.reset()
                 this.submitting.set(false)
             },
             error: (error: unknown) => {

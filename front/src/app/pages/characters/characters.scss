@@ -1,2 +1,10 @@
-.list { display: flex; flex-wrap: wrap; gap: 1rem; margin-bottom: 2rem; }
-.empty { font-style: italic; }
+.list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.empty {
+  font-style: italic;
+}

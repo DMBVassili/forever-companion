@@ -16,60 +16,66 @@
 
 <h2>Nouveau personnage</h2>
 
-<form [formGroup]="form" (ngSubmit)="submit()">
-  <label>
-    Nom
-    <input type="text" formControlName="name" />
-  </label>
-  @if (form.controls.name.touched && form.controls.name.invalid) {
-    <p class="field-error">2 à 12 lettres, sans chiffre ni espace.</p>
-  }
+@if (catalogUnavailable()) {
+  <p class="api-error">
+    Le catalogue est indisponible : impossible de créer un personnage pour l'instant.
+  </p>
+} @else {
+  <form [formGroup]="form" (ngSubmit)="submit()">
+    <label>
+      Nom
+      <input type="text" formControlName="name" />
+    </label>
+    @if (form.controls.name.touched && form.controls.name.invalid) {
+      <p class="field-error">2 à 12 lettres, sans chiffre ni espace.</p>
+    }
 
-  <label>
-    Niveau
-    <input type="number" formControlName="level" min="1" max="60" />
-  </label>
-  @if (form.controls.level.touched && form.controls.level.invalid) {
-    <p class="field-error">Entre 1 et 60.</p>
-  }
+    <label>
+      Niveau
+      <input type="number" formControlName="level" min="1" max="60" />
+    </label>
+    @if (form.controls.level.touched && form.controls.level.invalid) {
+      <p class="field-error">Entre 1 et 60.</p>
+    }
 
-  <label>
-    Royaume
-    <select formControlName="ruleSetId">
-      <option [ngValue]="null" disabled>Choisir…</option>
-      @for (ruleSet of ruleSets.value(); track ruleSet.id) {
-        <option [ngValue]="ruleSet.id">{{ ruleSet.name }}</option>
-      }
-    </select>
-  </label>
+    <label>
+      Royaume
+      <select formControlName="ruleSetId">
+        <option [ngValue]="null" disabled>Choisir…</option>
+        @for (ruleSet of ruleSets.value(); track ruleSet.id) {
+          <option [ngValue]="ruleSet.id">{{ ruleSet.name }}</option>
+        }
+      </select>
+    </label>
 
-  <label>
-    Race
-    <select formControlName="raceId">
-      <option [ngValue]="null" disabled>Choisir…</option>
-      @for (race of races.value(); track race.id) {
-        <option [ngValue]="race.id">{{ race.name }} ({{ race.faction }})</option>
-      }
-    </select>
-  </label>
+    <label>
+      Race
+      <select formControlName="raceId">
+        <option [ngValue]="null" disabled>Choisir…</option>
+        @for (race of races.value(); track race.id) {
+          <option [ngValue]="race.id">{{ race.name }} ({{ race.faction }})</option>
+        }
+      </select>
+    </label>
 
-  <label>
-    Classe
-    <select formControlName="wowClassId">
-      <option [ngValue]="null" disabled>
-        {{ form.controls.raceId.value === null ? "Choisis d'abord une race" : 'Choisir…' }}
-      </option>
-      @for (combo of availableClasses.value(); track combo.class_id) {
-        <option [ngValue]="combo.class_id">{{ combo.class }}</option>
-      }
-    </select>
-  </label>
+    <label>
+      Classe
+      <select formControlName="wowClassId">
+        <option [ngValue]="null" disabled>
+          {{ form.controls.raceId.value === null ? "Choisis d'abord une race" : 'Choisir…' }}
+        </option>
+        @for (combo of availableClasses.value(); track combo.class_id) {
+          <option [ngValue]="combo.class_id">{{ combo.class }}</option>
+        }
+      </select>
+    </label>
 
-  @if (apiError(); as message) {
-    <p class="api-error">{{ message }}</p>
-  }
+    @if (apiError(); as message) {
+      <p class="api-error">{{ message }}</p>
+    }
 
-  <button type="submit" [disabled]="submitting()">
-    {{ submitting() ? 'Création…' : 'Créer' }}
-  </button>
-</form>
+    <button type="submit" [disabled]="submitting()">
+      {{ submitting() ? 'Création…' : 'Créer' }}
+    </button>
+  </form>
+}

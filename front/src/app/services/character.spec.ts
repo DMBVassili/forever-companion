@@ -1,15 +1,19 @@
-import { TestBed } from '@angular/core/testing';
-import { Character } from './character';
+import { TestBed } from '@angular/core/testing'
+import { provideHttpClient } from '@angular/common/http'
+import { provideHttpClientTesting } from '@angular/common/http/testing'
+import { CharacterService } from './character'
 
-describe('Character', () => {
-  let service: Character;
+describe('CharacterService', () => {
+    let service: CharacterService
 
-  beforeEach(() => {
-    TestBed.configureTestingModule({});
-    service = TestBed.inject(Character);
-  });
+    beforeEach(() => {
+        TestBed.configureTestingModule({
+            providers: [provideHttpClient(), provideHttpClientTesting()],
+        })
+        service = TestBed.inject(CharacterService)
+    })
 
-  it('should be created', () => {
-    expect(service).toBeTruthy();
-  });
-});
+    it('should be created', () => {
+        expect(service).toBeTruthy()
+    })
+})
