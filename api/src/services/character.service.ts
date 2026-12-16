@@ -17,14 +17,17 @@ export class CharacterService {
 
     findMine = async (userId: number) => {
         return this.characters.find({
-            where: { user: { id: userId } },   // filtre sur le propriétaire
+            where: { user: { id: userId } },
             relations: CHARACTER_RELATIONS,
             order: { level: 'DESC', name: 'ASC' },
         })
     }
 
+    findOne = async (userId: number, id: unknown) => {
+        return this.findOwned(userId, id)
+    }
+
     create = async (userId: number, input: Record<string, unknown>) => {
-  
         const result = validateCharacterCreation(input)
         if (!result.valid) throw new ValidationError(result.errors.join(' '))
         const { name, level, raceId, wowClassId, ruleSetId } = result.data
@@ -38,13 +41,11 @@ export class CharacterService {
         if (!classExists) throw new ValidationError('Classe inconnue.')
         if (!ruleSetExists) throw new ValidationError('Ruleset inconnu.')
 
-
         const allowed = await AppDataSource.query(
             `SELECT 1 FROM race_class WHERE "raceId" = $1 AND "wowClassId" = $2`,
             [raceId, wowClassId],
         )
         if (allowed.length === 0) throw new ValidationError('Cette race ne peut pas jouer cette classe.')
-
 
         const saved = await this.characters.save({
             name,
@@ -55,12 +56,10 @@ export class CharacterService {
             ruleSet: { id: ruleSetId },
         })
 
-        // On relit avec les relations : la réponse a la même forme que findMine
         return this.findOwned(userId, saved.id)
     }
 
     update = async (userId: number, id: unknown, input: Record<string, unknown>) => {
-
         const character = await this.findOwned(userId, id)
 
         const result = validateCharacterUpdate(input)
@@ -75,7 +74,6 @@ export class CharacterService {
         const character = await this.findOwned(userId, id)
         await this.characters.remove(character)
     }
-
 
     findOwned = async (userId: number, id: unknown) => {
         const characterId = Number(id)

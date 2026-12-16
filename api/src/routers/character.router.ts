@@ -6,7 +6,8 @@ export const characterRoutes = Router()
 const controller = new CharacterController()
 
 characterRoutes.get('/', controller.list)
+characterRoutes.get('/:id', controller.getOne)
 characterRoutes.post('/', controller.create)
-characterRoutes.patch('/:id', controller.update)    // PATCH : modification partielle
+characterRoutes.patch('/:id', controller.update)
 characterRoutes.delete('/:id', controller.remove)
 characterRoutes.use('/:id/professions', characterProfessionRoutes)

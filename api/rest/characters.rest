@@ -203,3 +203,15 @@ Authorization: Bearer {{tokenB}}
 ### 8. Retirer Minage -> 204, puis le refaire -> 404
 DELETE {{api}}/characters/{{charId}}/professions/{{minage.response.body.$[0].id}}
 Authorization: Bearer {{tokenA}}
+
+### 10. A lit SON personnage -> 200
+GET {{api}}/characters/{{charId}}
+Authorization: Bearer {{tokenA}}
+
+### 11. B lit le personnage de A -> 404
+GET {{api}}/characters/{{charId}}
+Authorization: Bearer {{tokenB}}
+
+### 12. Id non numérique -> 404
+GET {{api}}/characters/abc
+Authorization: Bearer {{tokenA}}
