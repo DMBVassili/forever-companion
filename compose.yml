@@ -31,7 +31,6 @@ services:
     ports:
       - 3001:3000 # PostgREST écoute sur 3000 DANS son conteneur
     environment:
-      # Connexion à la base (même syntaxe que dans un client SQL)
       PGRST_DB_URI: postgres://${PG_USER}:${PG_PASSWORD}@database:5432/${PG_DATABASE}
       # Le SEUL schéma exposé
       PGRST_DB_SCHEMAS: api

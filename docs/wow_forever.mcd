@@ -1,0 +1,23 @@
+FACTION: id_faction, name
+ALLEGEANCE, 11 GUILD, 0N FACTION
+GUILD: id_guild, name, created_at
+FONDER_DANS, 11 GUILD, 0N RULE_SET
+RULE_SET: id_rule_set, name
+PROFESSION: id_profession, name, type
+:
+
+APPARTENIR_FACTION, 11 RACE, 0N FACTION
+RACE: id_race, name
+APPARTENIR_RACE, 11 CHARACTER, 0N RACE
+APPARTENIR, 01 CHARACTER, 0N GUILD: role
+JOUER_SUR, 11 CHARACTER, 0N RULE_SET
+EXERCER, 0N CHARACTER, 0N PROFESSION: skill_level
+:
+
+:
+POUVOIR_JOUER, 1N RACE, 1N WOW_CLASS
+WOW_CLASS: id_class, name
+JOUER_CLASSE, 11 CHARACTER, 0N WOW_CLASS
+CHARACTER: id_character, name, level
+POSSEDER, 0N USER, 11 CHARACTER
+USER: id_user, email, pseudo, password_hash, created_at
