@@ -2,7 +2,6 @@ import { Injectable, Signal } from '@angular/core'
 import { httpResource } from '@angular/common/http'
 import { environment } from '../../environments/environment'
 
-
 export interface Race {
     id: number
     name: string
@@ -27,6 +26,14 @@ export interface RaceClass {
     class: string
 }
 
+export type ProfessionType = 'principal' | 'secondaire'
+
+export interface Profession {
+    id: number
+    name: string
+    type: ProfessionType
+}
+
 @Injectable({ providedIn: 'root' })
 export class CatalogService {
 
@@ -42,6 +49,10 @@ export class CatalogService {
 
     ruleSets() {
         return httpResource<RuleSet[]>(() => `${this.url}/rule_set?order=name.asc`, { defaultValue: [] })
+    }
+
+    professions() {
+        return httpResource<Profession[]>(() => `${this.url}/profession?order=type.asc,name.asc`, { defaultValue: [] })
     }
 
     classesForRace(raceId: Signal<number | null>) {

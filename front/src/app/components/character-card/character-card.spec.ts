@@ -1,4 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing'
+import { provideRouter } from '@angular/router'
 import { CharacterCard } from './character-card'
 import { Character } from '../../services/character'
 
@@ -16,7 +17,10 @@ describe('CharacterCard', () => {
     let fixture: ComponentFixture<CharacterCard>
 
     beforeEach(async () => {
-        await TestBed.configureTestingModule({ imports: [CharacterCard] }).compileComponents()
+        await TestBed.configureTestingModule({
+            imports: [CharacterCard],
+            providers: [provideRouter([])],
+        }).compileComponents()
         fixture = TestBed.createComponent(CharacterCard)
         fixture.componentRef.setInput('character', MAGNI)
         await fixture.whenStable()
@@ -30,5 +34,9 @@ describe('CharacterCard', () => {
 
     it('utilise la couleur de la faction', () => {
         expect(fixture.nativeElement.querySelector('article').classList).toContain('alliance')
+    })
+
+    it('pointe vers la fiche du personnage', () => {
+        expect(fixture.nativeElement.querySelector('a').getAttribute('href')).toBe('/characters/1')
     })
 })

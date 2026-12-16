@@ -1,7 +1,6 @@
-import { Injectable, inject } from '@angular/core'
+import { Injectable, Signal, inject } from '@angular/core'
 import { HttpClient, httpResource } from '@angular/common/http'
 import { environment } from '../../environments/environment'
-
 
 export interface CharacterFaction {
     id: number
@@ -44,6 +43,11 @@ export interface CreateCharacterPayload {
     ruleSetId: number
 }
 
+export interface UpdateCharacterPayload {
+    name?: string
+    level?: number
+}
+
 @Injectable({ providedIn: 'root' })
 export class CharacterService {
 
@@ -54,7 +58,19 @@ export class CharacterService {
         return httpResource<Character[]>(() => this.url, { defaultValue: [] })
     }
 
+    byId(id: Signal<number>) {
+        return httpResource<Character>(() => `${this.url}/${id()}`)
+    }
+
     create(payload: CreateCharacterPayload) {
         return this.http.post<Character>(this.url, payload)
+    }
+
+    update(id: number, payload: UpdateCharacterPayload) {
+        return this.http.patch<Character>(`${this.url}/${id}`, payload)
+    }
+
+    remove(id: number) {
+        return this.http.delete<void>(`${this.url}/${id}`)
     }
 }

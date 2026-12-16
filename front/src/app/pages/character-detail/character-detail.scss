@@ -1,0 +1,35 @@
+section {
+  margin-top: 2rem;
+}
+
+.profession-row {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  margin-bottom: .5rem;
+}
+
+.profession-name {
+  min-width: 12rem;
+}
+
+.profession-row input,
+.add-form input {
+  width: 5rem;
+}
+
+.add-form {
+  display: flex;
+  gap: .75rem;
+  align-items: center;
+  max-width: none;
+}
+
+.danger {
+  border-top: 1px solid crimson;
+  padding-top: 1rem;
+}
+
+.empty {
+  font-style: italic;
+}

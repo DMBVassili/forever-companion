@@ -1,0 +1,100 @@
+<a routerLink="/characters">← Mes personnages</a>
+
+@if (character.status() === 'loading') {
+  <p>Chargement…</p>
+} @else if (notFound()) {
+  <p class="api-error">Personnage introuvable.</p>
+  <a routerLink="/characters">Retour à la liste</a>
+} @else if (character.error()) {
+  <p class="api-error">Impossible de charger ce personnage.</p>
+} @else if (character.hasValue()) {
+  <app-character-card [character]="character.value()" />
+
+  <section>
+    <h2>Modifier</h2>
+    <form [formGroup]="editForm" (ngSubmit)="save()">
+      <label>
+        Nom
+        <input type="text" formControlName="name" />
+      </label>
+      @if (editForm.controls.name.touched && editForm.controls.name.invalid) {
+        <p class="field-error">2 à 12 lettres, sans chiffre ni espace.</p>
+      }
+
+      <label>
+        Niveau
+        <input type="number" formControlName="level" min="1" max="60" />
+      </label>
+      @if (editForm.controls.level.touched && editForm.controls.level.invalid) {
+        <p class="field-error">Entre 1 et 60.</p>
+      }
+
+      @if (editError(); as message) {
+        <p class="api-error">{{ message }}</p>
+      }
+
+      <button type="submit" [disabled]="saving()">
+        {{ saving() ? 'Enregistrement…' : 'Enregistrer' }}
+      </button>
+    </form>
+  </section>
+
+  <section>
+    <h2>Métiers</h2>
+    <p>Métiers principaux : {{ primaryCount() }}/{{ maxPrimary }}</p>
+
+    @if (professions.error()) {
+      <p class="api-error">Impossible de charger les métiers.</p>
+    } @else {
+      @for (link of knownProfessions(); track link.professionId) {
+        <div class="profession-row">
+          <span class="profession-name">
+            {{ link.profession.name }}
+            <small>({{ link.profession.type }})</small>
+          </span>
+          <input #level type="number" [value]="link.skillLevel" [min]="minSkill" [max]="maxSkill" />
+          <button type="button" (click)="saveLevel(link.professionId, level.valueAsNumber)">Enregistrer</button>
+          <button type="button" (click)="removeProfession(link.professionId)">Retirer</button>
+        </div>
+      } @empty {
+        <p class="empty">Aucun métier pour l'instant.</p>
+      }
+    }
+
+    <h3>Ajouter un métier</h3>
+    @if (catalogProfessions.error()) {
+      <p class="api-error">Le catalogue des métiers est indisponible.</p>
+    } @else {
+      <form [formGroup]="addForm" (ngSubmit)="addProfession()" class="add-form">
+        <select formControlName="professionId">
+          <option [ngValue]="null" disabled>Choisir un métier…</option>
+          @for (option of professionOptions(); track option.id) {
+            <option [ngValue]="option.id" [disabled]="option.disabled">
+              {{ option.name }} ({{ option.type }})
+            </option>
+          }
+        </select>
+        <input type="number" formControlName="skillLevel" [min]="minSkill" [max]="maxSkill" />
+        <button type="submit">Ajouter</button>
+      </form>
+    }
+
+    @if (professionError(); as message) {
+      <p class="api-error">{{ message }}</p>
+    }
+  </section>
+
+  <section class="danger">
+    <h2>Zone dangereuse</h2>
+    @if (confirmingDelete()) {
+      <p>Supprimer définitivement {{ character.value().name }} ?</p>
+      <button type="button" class="confirm-delete" (click)="confirmDelete()">Oui, supprimer</button>
+      <button type="button" (click)="cancelDelete()">Annuler</button>
+    } @else {
+      <button type="button" class="delete-button" (click)="askDelete()">Supprimer ce personnage</button>
+    }
+    @if (deleteError(); as message) {
+      <p class="api-error">{{ message }}</p>
+    }
+  </section>
+}
