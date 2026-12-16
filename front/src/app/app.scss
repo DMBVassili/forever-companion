@@ -1,3 +1,35 @@
-nav { display: flex; gap: 1rem; align-items: center; padding: 1rem; border-bottom: 1px solid #ccc; }
-.active { font-weight: bold; }
-main { padding: 1rem; }
+@use '../styles/variables' as *;
+
+nav {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  padding: .85rem 1.5rem;
+  background: linear-gradient(#2a2119, #15100b);
+  border-bottom: 2px solid $color-gold;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, .6);
+}
+
+nav a {
+  font-family: $font-title;
+  color: $color-text;
+  text-decoration: none;
+}
+
+nav a:hover {
+  color: $color-gold-light;
+}
+
+nav button {
+  margin-left: auto;
+}
+
+.active {
+  color: $color-gold;
+}
+
+main {
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 2rem 1.5rem;
+}

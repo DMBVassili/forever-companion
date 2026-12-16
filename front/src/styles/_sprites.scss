@@ -1,0 +1,37 @@
+@use 'sass:map';
+@use 'sass:math';
+@use 'variables' as *;
+
+@mixin sprite($sheet, $index, $columns: $sprite-columns, $rows: $sprite-rows, $size: $icon-size) {
+  $column: $index % $columns;
+  $row: math.floor(math.div($index, $columns));
+
+  background-image: url($sheet);
+  background-repeat: no-repeat;
+  background-size: ($columns * $size) ($rows * $size);
+  background-position: (-$column * $size) (-$row * $size);
+}
+
+.class-icon {
+  display: inline-block;
+  flex-shrink: 0;
+  width: $icon-size;
+  height: $icon-size;
+  border: 2px solid currentColor;
+  border-radius: $radius;
+  background-color: $color-panel-light;
+  box-shadow: 0 0 6px rgba(0, 0, 0, .8), inset 0 0 0 1px rgba(0, 0, 0, .6);
+}
+
+@each $slug, $index in $class-sprite-index {
+  $color: map.get($class-colors, $slug);
+
+  .class-icon--#{$slug} {
+    color: $color;
+    @include sprite($class-sprite-sheet, $index);
+  }
+
+  .class-text--#{$slug} {
+    color: $color;
+  }
+}

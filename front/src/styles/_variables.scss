@@ -1,0 +1,49 @@
+$font-title: 'Cinzel', Georgia, serif;
+$font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+$color-bg: #0e0b08;
+$color-panel: #1c1611;
+$color-panel-light: #2a2119;
+$color-border: #5c4a32;
+$color-gold: #f8b700;
+$color-gold-light: #ffd66b;
+$color-text: #e8dcc4;
+$color-text-muted: #a89880;
+$color-danger: #e0605b;
+$color-success: #6fbf73;
+
+$radius: 6px;
+
+$factions: (
+  alliance: #2f6fd6,
+  horde: #c0392b,
+);
+
+$class-colors: (
+  guerrier: #c69b6d,
+  paladin: #f48cba,
+  chasseur: #aad372,
+  voleur: #fff468,
+  pretre: #ffffff,
+  chaman: #0070dd,
+  mage: #3fc7eb,
+  demoniste: #8788ee,
+  druide: #ff7c0a,
+);
+
+$class-sprite-sheet: '/sprites/classes.png';
+$sprite-columns: 4;
+$sprite-rows: 4;
+$icon-size: 44px;
+
+$class-sprite-index: (
+  guerrier: 0,
+  mage: 1,
+  voleur: 2,
+  druide: 3,
+  chasseur: 4,
+  demoniste: 5,
+  chaman: 6,
+  pretre: 7,
+  paladin: 8,
+);

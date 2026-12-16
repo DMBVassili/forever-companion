@@ -1,10 +1,14 @@
 <a [routerLink]="['/characters', character().id]">
   <article [class]="factionClass()">
+    <span [class]="'class-icon class-icon--' + classSlug()" [attr.aria-label]="character().wowClass.name"></span>
     <header>
       <h3>{{ character().name }}</h3>
       <span class="level">Niv. {{ character().level }}</span>
     </header>
-    <p>{{ character().race.name }} · {{ character().wowClass.name }}</p>
+    <p>
+      {{ character().race.name }} ·
+      <span [class]="'class-text--' + classSlug()">{{ character().wowClass.name }}</span>
+    </p>
     <p class="meta">{{ character().race.faction.name }} · {{ character().ruleSet.name }}</p>
   </article>
 </a>
