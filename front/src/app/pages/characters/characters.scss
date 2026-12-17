@@ -5,6 +5,13 @@
   margin-bottom: 2rem;
 }
 
-.empty {
-  font-style: italic;
+.forms {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr));
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.forms section {
+  margin-top: 0;
 }

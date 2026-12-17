@@ -41,11 +41,7 @@ export class CharacterService {
         if (!classExists) throw new ValidationError('Classe inconnue.')
         if (!ruleSetExists) throw new ValidationError('Ruleset inconnu.')
 
-        const allowed = await AppDataSource.query(
-            `SELECT 1 FROM race_class WHERE "raceId" = $1 AND "wowClassId" = $2`,
-            [raceId, wowClassId],
-        )
-        if (allowed.length === 0) throw new ValidationError('Cette race ne peut pas jouer cette classe.')
+        await this.assertAllowedCombination(raceId, wowClassId)
 
         const saved = await this.characters.save({
             name,
@@ -73,6 +69,14 @@ export class CharacterService {
     remove = async (userId: number, id: unknown) => {
         const character = await this.findOwned(userId, id)
         await this.characters.remove(character)
+    }
+
+    assertAllowedCombination = async (raceId: number, wowClassId: number) => {
+        const allowed = await AppDataSource.query(
+            `SELECT 1 FROM race_class WHERE "raceId" = $1 AND "wowClassId" = $2`,
+            [raceId, wowClassId],
+        )
+        if (allowed.length === 0) throw new ValidationError('Cette race ne peut pas jouer cette classe.')
     }
 
     findOwned = async (userId: number, id: unknown) => {

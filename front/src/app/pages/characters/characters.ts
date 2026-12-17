@@ -16,12 +16,22 @@ export class Characters {
 
     private characterService = inject(CharacterService)
     private catalog = inject(CatalogService)
+    private fb = inject(NonNullableFormBuilder)
 
     readonly characters = this.characterService.mine()
     readonly races = this.catalog.races()
     readonly ruleSets = this.catalog.ruleSets()
 
-    readonly form = inject(NonNullableFormBuilder).group({
+    readonly importForm = this.fb.group({
+        name: ['', Validators.required],
+        surname: ['', Validators.required],
+    })
+
+    readonly importing = signal(false)
+    readonly importError = signal<string | null>(null)
+    readonly importMessage = signal<string | null>(null)
+
+    readonly form = this.fb.group({
         name: ['', [Validators.required, Validators.pattern(/^\p{L}{2,12}$/u)]],
         level: [1, [Validators.required, Validators.min(1), Validators.max(60)]],
         ruleSetId: [null as number | null, Validators.required],
@@ -49,6 +59,31 @@ export class Characters {
                 if (raceId === null) classControl.disable()
                 else classControl.enable()
             })
+    }
+
+    importCharacter(): void {
+        if (this.importForm.invalid) {
+            this.importForm.markAllAsTouched()
+            return
+        }
+        this.importing.set(true)
+        this.importError.set(null)
+        this.importMessage.set(null)
+
+        this.characterService.importFromBlizzard(this.importForm.getRawValue()).subscribe({
+            next: (response) => {
+                const character = response.body
+                const action = response.status === 201 ? 'importé' : 'mis à jour'
+                this.importMessage.set(character ? `${character.name} ${action} (niveau ${character.level}).` : 'Import terminé.')
+                this.characters.reload()
+                this.importForm.reset()
+                this.importing.set(false)
+            },
+            error: (error: unknown) => {
+                this.importError.set(apiErrorMessage(error))
+                this.importing.set(false)
+            },
+        })
     }
 
     submit(): void {

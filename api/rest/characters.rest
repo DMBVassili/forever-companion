@@ -215,3 +215,24 @@ Authorization: Bearer {{tokenB}}
 ### 12. Id non numérique -> 404
 GET {{api}}/characters/abc
 Authorization: Bearer {{tokenA}}
+
+### Import d'un vrai personnage -> 201, puis 200 si on relance
+POST {{api}}/characters/import
+Authorization: Bearer {{tokenA}}
+Content-Type: application/json
+
+{ "name": "Qwak", "surname": "Moo" }
+
+### Personnage inexistant -> 404
+POST {{api}}/characters/import
+Authorization: Bearer {{tokenA}}
+Content-Type: application/json
+
+{ "name": "Zzzzzz", "surname": "Inexistant" }
+
+### Champs manquants -> 400
+POST {{api}}/characters/import
+Authorization: Bearer {{tokenA}}
+Content-Type: application/json
+
+{ "name": "Thrall" }

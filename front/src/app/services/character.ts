@@ -48,6 +48,11 @@ export interface UpdateCharacterPayload {
     level?: number
 }
 
+export interface ImportCharacterPayload {
+    name: string
+    surname: string
+}
+
 @Injectable({ providedIn: 'root' })
 export class CharacterService {
 
@@ -64,6 +69,10 @@ export class CharacterService {
 
     create(payload: CreateCharacterPayload) {
         return this.http.post<Character>(this.url, payload)
+    }
+
+    importFromBlizzard(payload: ImportCharacterPayload) {
+        return this.http.post<Character>(`${this.url}/import`, payload, { observe: 'response' })
     }
 
     update(id: number, payload: UpdateCharacterPayload) {
