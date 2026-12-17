@@ -11,6 +11,9 @@ export class Race {
     @Column('text', { unique: true })
     name!: string
 
+    @Column('integer', { name: 'blizzard_id', nullable: true, unique: true })
+    blizzardId!: number | null
+
     @ManyToOne(() => Faction, (faction) => faction.races, { nullable: false, onDelete: 'RESTRICT' })
     faction!: Faction
 

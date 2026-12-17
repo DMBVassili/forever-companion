@@ -7,7 +7,8 @@
     "start": "tsx watch src/index.ts",
     "typeorm": "tsx ./node_modules/typeorm/cli.js",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "sync:catalog": "tsx src/scripts/sync-catalog.ts"
   },
   "keywords": [],
   "author": "",

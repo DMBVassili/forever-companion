@@ -10,3 +10,11 @@ blizzardRoutes.get('/rulesets', async (_req, res) => {
     )
     res.json(rulesets.map(({ id, name, status }) => ({ id, name, status: status.type })))
 })
+
+blizzardRoutes.get('/races', async (_req, res) => {
+    res.json(await blizzard.wowForever.playableRaces())
+})
+
+blizzardRoutes.get('/classes', async (_req, res) => {
+    res.json(await blizzard.wowForever.playableClasses())
+})
