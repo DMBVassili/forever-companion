@@ -1,6 +1,7 @@
 import { Injectable, Signal, inject } from '@angular/core'
 import { HttpClient, httpResource } from '@angular/common/http'
 import { environment } from '../../environments/environment'
+import { CharacterProfession } from './character-profession'
 
 export interface CharacterFaction {
     id: number
@@ -33,6 +34,7 @@ export interface Character {
     race: CharacterRace
     wowClass: CharacterClass
     ruleSet: CharacterRuleSet
+    professions?: CharacterProfession[]
 }
 
 export interface CreateCharacterPayload {

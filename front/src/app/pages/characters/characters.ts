@@ -73,8 +73,14 @@ export class Characters {
         this.characterService.importFromBlizzard(this.importForm.getRawValue()).subscribe({
             next: (response) => {
                 const character = response.body
-                const action = response.status === 201 ? 'importé' : 'mis à jour'
-                this.importMessage.set(character ? `${character.name} ${action} (niveau ${character.level}).` : 'Import terminé.')
+                if (character) {
+                    const action = response.status === 201 ? 'importé' : 'mis à jour'
+                    const count = character.professions?.length ?? 0
+                    const professionsText = count === 0 ? 'sans métier' : `avec ${count} métier${count > 1 ? 's' : ''}`
+                    this.importMessage.set(`${character.name} ${action} (niveau ${character.level}) ${professionsText}.`)
+                } else {
+                    this.importMessage.set('Import terminé.')
+                }
                 this.characters.reload()
                 this.importForm.reset()
                 this.importing.set(false)
